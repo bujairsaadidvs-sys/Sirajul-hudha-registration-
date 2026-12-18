@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>പ്രോഗ്രാം ഓൺലൈൻ രജിസ്ട്രേഷൻ 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Malayalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Malayalam"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        tealbrand: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Print styles for Registration Pass */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-pass, #printable-pass * {
+                visibility: visible;
+            }
+            #printable-pass {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 2px solid #0d9488 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 no-print"></div>
+
+    <!-- Custom Confirm Modal (Replaces confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <h3 class="text-lg font-bold text-slate-900">സ്ഥിരീകരിക്കുക</h3>
+            </div>
+            <p id="confirm-message" class="text-slate-600 text-sm mb-6 leading-relaxed">ഈ രജിസ്ട്രേഷൻ ലിസ്റ്റിൽ നിന്ന് ഒഴിവാക്കണമെന്ന് ഉറപ്പാണോ?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">റദ്ദാക്കുക</button>
+                <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">ഒഴിവാക്കുക</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <header class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-teal-700 text-white relative overflow-hidden no-print">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#ffffff" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,176C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10 text-center">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-teal-100 text-xs sm:text-sm font-semibold tracking-wide mb-4 border border-white/20">
+                🎉 രക്ഷിതാക്കൾക്കുള്ള മോട്ടിവേഷൻ ക്ലാസ്
+            </span>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                പ്രോഗ്രാം ഓൺലൈൻ രജിസ്ട്രേഷൻ 2026
+            </h1>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+                നിങ്ങളുടെ സാന്നിധ്യം ഉറപ്പാക്കാൻ താഴെയുള്ള ഫോം പൂരിപ്പിച്ച് ഉടൻ തന്നെ ഓൺലൈനായി രജിസ്റ്റർ ചെയ്യുക.
+            </p>
+
+            <!-- Quick Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto text-left">
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-teal-500/30 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-indigo-200 font-medium">തീയതി</p>
+                        <p class="text-sm sm:text-base font-bold text-white">2026 ഡിസംബർ 29 ചൊവ്വ</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-400/30 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-indigo-200 font-medium">സമയം</p>
+                        <p class="text-sm sm:text-base font-bold text-white">രണ്ട് മണി മുതൽ</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-400/30 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-indigo-200 font-medium">സ്ഥലം</p>
+                        <p class="text-sm sm:text-base font-bold text-white">സിറാജുൽ ഹുദ മദ്രസ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+        
+        <!-- Two-Tab Navigation -->
+        <div class="flex justify-center mb-8 no-print">
+            <div class="inline-flex bg-slate-200/80 p-1.5 rounded-2xl shadow-inner w-full sm:w-auto">
+                <button id="tab-register" onclick="switchTab('register')" 
+                    class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    <span>രജിസ്റ്റർ ചെയ്യുക</span>
+                </button>
+                <button id="tab-admin" onclick="switchTab('admin')" 
+                    class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-indigo-700">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                    </svg>
+                    <span>രജിസ്ട്രേഷൻ ലിസ്റ്റ് (Admin)</span>
+                    <span id="nav-count-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-700 font-bold">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: REGISTRATION FORM -->
+        <section id="section-register" class="fade-in max-w-2xl mx-auto">
+            
+            <!-- Form Card -->
+            <div id="registration-form-card" class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-slate-100">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">പങ്കെടുക്കുന്നവരുടെ വിവരങ്ങൾ</h2>
+                    <p class="text-sm text-slate-500 mt-1"><span class="text-rose-500 font-bold">*</span> അടയാളമുള്ള കോളങ്ങൾ നിർബന്ധമായും പൂരിപ്പിക്കുക.</p>
+                </div>
+
+                <form id="reg-form" novalidate class="space-y-5">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            പൂർണ്ണ നാമം <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="fullName" name="fullName" required
+                            placeholder="ഉദാ: ഉമ്മു കുൽസു"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base">
+                        <p id="err-fullName" class="hidden text-xs text-rose-600 mt-1.5 font-medium">ദയവായി നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക.</p>
+                    </div>
+
+                    <!-- Phone & Email Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                ഫോൺ നമ്പർ <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" required maxlength="10"
+                                placeholder="10 അക്ക നമ്പർ"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base">
+                            <p id="err-phone" class="hidden text-xs text-rose-600 mt-1.5 font-medium">ശരിയായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക.</p>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="studentDetails" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                മദ്രസയിൽ പഠിക്കുന്ന കുട്ടിയുടെ പേരും ക്ലാസും <span class="text-xs font-normal text-slate-400">(നിർബന്ധമില്ല)</span>
+                            </label>
+                            <input type="text" id="studentDetails" name="studentDetails"
+                                placeholder="ഉദാ: അഹമ്മദ്, ക്ലാസ് 5"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base">
+                        </div>
+                    </div>
+
+                    <!-- Category & Place Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Category Dropdown -->
+                        <div>
+                            <label for="category" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                വിഭാഗം / കാറ്റഗറി <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="category" name="category" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base">
+                                <option value="">-- വിഭാഗം തിരഞ്ഞെടുക്കുക --</option>
+                                <option value="രക്ഷിതാവ്">രക്ഷിതാവ്</option>
+                                <option value="മാതാവ്">മാതാവ്</option>
+                                <option value="പിതാവ്">പിതാവ്</option>
+                            </select>
+                            <p id="err-category" class="hidden text-xs text-rose-600 mt-1.5 font-medium">ദയവായി ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക.</p>
+                        </div>
+
+                        <!-- Place / Institution -->
+                        <div>
+                            <label for="place" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                സ്ഥലം <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="place" name="place" required
+                                placeholder="നിങ്ങളുടെ സ്ഥലം നൽകുക"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base">
+                            <p id="err-place" class="hidden text-xs text-rose-600 mt-1.5 font-medium">ദയവായി നിങ്ങളുടെ സ്ഥലം നൽകുക.</p>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-indigo-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>രജിസ്റ്റർ ചെയ്യുക</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Confirmation Pass Card (Hidden initially) -->
+            <div id="confirmation-card" class="hidden fade-in">
+                <div id="printable-pass" class="bg-white rounded-3xl shadow-xl border-2 border-teal-500 overflow-hidden">
+                    <!-- Success Header -->
+                    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold">രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!</h2>
+                        <p class="text-emerald-100 text-sm mt-1">പ്രോഗ്രാം ഓൺലൈൻ രജിസ്ട്രേഷൻ 2026 — എൻട്രി പാസ്</p>
+                    </div>
+
+                    <!-- Pass Details -->
+                    <div class="p-6 sm:p-8">
+                        <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-4 text-center mb-6">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">രജിസ്ട്രേഷൻ ഐഡി</p>
+                            <p id="pass-id" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 tracking-wider mt-1">REG-2026-0000</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl">
+                                <p class="text-slate-500 text-xs">പൂർണ്ണ നാമം</p>
+                                <p id="pass-name" class="font-bold text-slate-900 mt-0.5 text-base">-</p>
+                            </div>
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl">
+                                <p class="text-slate-500 text-xs">ഫോൺ നമ്പർ</p>
+                                <p id="pass-phone" class="font-bold text-slate-900 mt-0.5 text-base">-</p>
+                            </div>
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl">
+                                <p class="text-slate-500 text-xs">വിഭാഗം / കാറ്റഗറി</p>
+                                <p id="pass-category" class="font-bold text-teal-700 mt-0.5 text-base">-</p>
+                            </div>
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl">
+                                <p class="text-slate-500 text-xs">സ്ഥലം</p>
+                                <p id="pass-place" class="font-bold text-slate-900 mt-0.5 text-base">-</p>
+                            </div>
+                            <div id="pass-student-wrap" class="bg-slate-50/70 p-3.5 rounded-xl sm:col-span-2 hidden">
+                                <p class="text-slate-500 text-xs">മദ്രസയിൽ പഠിക്കുന്ന കുട്ടിയുടെ പേരും ക്ലാസും</p>
+                                <p id="pass-student" class="font-semibold text-slate-800 mt-0.5">-</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
+                            <span>തീയതി: 2026 ഡിസംബർ 29 ചൊവ്വ | രണ്ട് മണി മുതൽ</span>
+                            <span>വേദി: സിറാജുൽ ഹുദ മദ്രസ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-6 no-print">
+                    <button onclick="window.print()"
+                        class="flex-1 py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>പ്രിന്റ് / സേവ് ചെയ്യുക</span>
+                    </button>
+                    <button onclick="resetForNewRegistration()"
+                        class="flex-1 py-3.5 px-5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>പുതിയ രജിസ്ട്രേഷൻ</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ADMIN / REGISTERED LIST -->
+        <section id="section-admin" class="hidden fade-in">
+            
+            <!-- Stats Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">രജിസ്റ്റർ ചെയ്തവരുടെ പട്ടിക</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">എല്ലാ വിവരങ്ങളും നിങ്ങളുടെ ബ്രൗസറിൽ (localStorage) സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-indigo-50 border border-indigo-100 px-4 py-2 rounded-xl text-center">
+                            <p class="text-xs text-indigo-600 font-semibold">ആകെ രജിസ്ട്രേഷൻ</p>
+                            <p id="total-count" class="text-2xl font-extrabold text-indigo-900 leading-none mt-1">0</p>
+                        </div>
+                        <button onclick="exportToCSV()"
+                            class="px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2 cursor-pointer shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>CSV ഡൗൺലോഡ്</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Count Badges -->
+                <div id="category-badges" class="flex flex-wrap gap-2 mt-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="mb-4">
+                <div class="relative">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" oninput="renderTable()"
+                        placeholder="പേര്, ഫോൺ നമ്പർ, അല്ലെങ്കിൽ ഐഡി ഉപയോഗിച്ച് തിരയുക..."
+                        class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm text-sm sm:text-base">
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-3.5 px-4 whitespace-nowrap">ഐഡി (ID)</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">പേര്</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">ഫോൺ നമ്പർ</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">വിഭാഗം</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">സ്ഥലം</th>
+                                <th class="py-3.5 px-4 text-center whitespace-nowrap">നീക്കം ചെയ്യുക</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registration-table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden py-14 px-4 text-center">
+                    <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-700">രജിസ്ട്രേഷനുകൾ ഒന്നും കണ്ടെത്തിയില്ല</h3>
+                    <p class="text-sm text-slate-500 mt-1">പുതിയ രജിസ്ട്രേഷൻ ചേർക്കാൻ 'രജിസ്റ്റർ ചെയ്യുക' ടാബ് ഉപയോഗിക്കുക.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs sm:text-sm mt-auto no-print">
+        <div class="max-w-5xl mx-auto px-4">
+            <p>© 2026 പ്രോഗ്രാം ഓൺലൈൻ രജിസ്ട്രേഷൻ പോർട്ടൽ. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        const STORAGE_KEY = 'program_registrations_2026_ml';
+        const CATEGORIES = ['രക്ഷിതാവ്', 'മാതാവ്', 'പിതാവ്'];
+        let pendingDeleteId = null;
+
+        // Safe localStorage retrieval
+        function getRegistrations() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (err) {
+                console.error('Error reading localStorage:', err);
+                return [];
+            }
+        }
+
+        // Safe localStorage save
+        function saveRegistrations(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                updateBadgeCounts();
+            } catch (err) {
+                console.error('Error saving to localStorage:', err);
+                showToast('ഡാറ്റ സേവ് ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു.', 'error');
+            }
+        }
+
+        // Generate Unique Registration ID (e.g., REG-2026-4829)
+        function generateRegId() {
+            const existingIds = new Set(getRegistrations().map(r => r.id));
+            let newId = '';
+            do {
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                newId = `REG-2026-${randomNum}`;
+            } while (existingIds.has(newId));
+            return newId;
+        }
+
+        // Show Toast Message
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-600' : 'bg-rose-600';
+            
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 fade-in`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-bold">&times;</button>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 3500);
+        }
+
+        // Tab Switching Logic
+        function switchTab(tab) {
+            const regSection = document.getElementById('section-register');
+            const adminSection = document.getElementById('section-admin');
+            const tabReg = document.getElementById('tab-register');
+            const tabAdmin = document.getElementById('tab-admin');
+
+            if (tab === 'register') {
+                regSection.classList.remove('hidden');
+                adminSection.classList.add('hidden');
+                tabReg.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm';
+                tabAdmin.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-indigo-700';
+            } else {
+                regSection.classList.add('hidden');
+                adminSection.classList.remove('hidden');
+                tabAdmin.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm';
+                tabReg.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 text-slate-600 hover:text-indigo-700';
+                renderTable();
+                updateBadgeCounts();
+            }
+        }
+
+        // Restrict Phone input to digits only
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        // Form Validation & Submission
+        document.getElementById('reg-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const studentDetails = document.getElementById('studentDetails').value.trim();
+            const category = document.getElementById('category').value;
+            const place = document.getElementById('place').value.trim();
+
+            let isValid = true;
+
+            // Validate Name
+            if (!fullName) {
+                document.getElementById('err-fullName').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-fullName').classList.add('hidden');
+            }
+
+            // Validate Phone (10 digits)
+            if (!/^\d{10}$/.test(phone)) {
+                document.getElementById('err-phone').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-phone').classList.add('hidden');
+            }
+
+            // Validate Category
+            if (!category) {
+                document.getElementById('err-category').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-category').classList.add('hidden');
+            }
+
+            // Validate Place
+            if (!place) {
+                document.getElementById('err-place').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-place').classList.add('hidden');
+            }
+
+            if (!isValid) {
+                showToast('ദയവായി ചുവന്ന നിറത്തിൽ കാണിച്ചിരിക്കുന്ന വിവരങ്ങൾ ശരിയാക്കുക.', 'error');
+                return;
+            }
+
+            // Create Record
+            const record = {
+                id: generateRegId(),
+                fullName,
+                phone,
+                studentDetails,
+                category,
+                place,
+                timestamp: new Date().toLocaleString('ml-IN')
+            };
+
+            const list = getRegistrations();
+            list.unshift(record);
+            saveRegistrations(list);
+
+            // Populate Pass Modal
+            document.getElementById('pass-id').textContent = record.id;
+            document.getElementById('pass-name').textContent = record.fullName;
+            document.getElementById('pass-phone').textContent = record.phone;
+            document.getElementById('pass-category').textContent = record.category;
+            document.getElementById('pass-place').textContent = record.place;
+
+            if (record.studentDetails) {
+                document.getElementById('pass-student').textContent = record.studentDetails;
+                document.getElementById('pass-student-wrap').classList.remove('hidden');
+            } else {
+                document.getElementById('pass-student-wrap').classList.add('hidden');
+            }
+
+            // Show Confirmation Card
+            document.getElementById('registration-form-card').classList.add('hidden');
+            document.getElementById('confirmation-card').classList.remove('hidden');
+            showToast('രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി!', 'success');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Reset Form for Another Registration
+        function resetForNewRegistration() {
+            document.getElementById('reg-form').reset();
+            document.getElementById('confirmation-card').classList.add('hidden');
+            document.getElementById('registration-form-card').classList.remove('hidden');
+        }
+
+        // Update Total & Category Count Badges
+        function updateBadgeCounts() {
+            const list = getRegistrations();
+            document.getElementById('nav-count-badge').textContent = list.length;
+            document.getElementById('total-count').textContent = list.length;
+
+            const counts = {};
+            CATEGORIES.forEach(cat => counts[cat] = 0);
+            list.forEach(item => {
+                if (counts[item.category] !== undefined) {
+                    counts[item.category]++;
+                } else {
+                    counts[item.category] = 1;
+                }
+            });
+
+            const container = document.getElementById('category-badges');
+            container.innerHTML = '';
+            Object.entries(counts).forEach(([cat, count]) => {
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+                badge.innerHTML = `<span>${cat}:</span> <span class="text-indigo-700 font-bold">${count}</span>`;
+                container.appendChild(badge);
+            });
+        }
+
+        // Render Admin Table with Search Filtering
+        function renderTable() {
+            const list = getRegistrations();
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const tbody = document.getElementById('registration-table-body');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = list.filter(item =>
+                item.fullName.toLowerCase().includes(query) ||
+                item.phone.includes(query) ||
+                item.id.toLowerCase().includes(query) ||
+                item.place.toLowerCase().includes(query)
+            );
+
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-bold text-indigo-700 whitespace-nowrap">${escapeHtml(item.id)}</td>
+                    <td class="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(item.fullName)}</td>
+                    <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">${escapeHtml(item.phone)}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                            ${escapeHtml(item.category)}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${escapeHtml(item.place)}</td>
+                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                        <button onclick="openDeleteConfirm('${item.id}')" title="ഒഴിവാക്കുക"
+                            class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Prevent XSS
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function(m) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+            });
+        }
+
+        // Delete Confirmation Modal Logic
+        function openDeleteConfirm(id) {
+            pendingDeleteId = id;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            document.getElementById('confirm-modal').classList.add('flex');
+        }
+
+        document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+            pendingDeleteId = null;
+            document.getElementById('confirm-modal').classList.add('hidden');
+            document.getElementById('confirm-modal').classList.remove('flex');
+        });
+
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (pendingDeleteId) {
+                const updated = getRegistrations().filter(item => item.id !== pendingDeleteId);
+                saveRegistrations(updated);
+                renderTable();
+                showToast('രജിസ്ട്രേഷൻ ലിസ്റ്റിൽ നിന്ന് ഒഴിവാക്കി.', 'success');
+            }
+            pendingDeleteId = null;
+            document.getElementById('confirm-modal').classList.add('hidden');
+            document.getElementById('confirm-modal').classList.remove('flex');
+        });
+
+        // Export Registrations to CSV (with UTF-8 BOM for proper Malayalam rendering in Excel)
+        function exportToCSV() {
+            const list = getRegistrations();
+            if (list.length === 0) {
+                showToast('ഡൗൺലോഡ് ചെയ്യാൻ രജിസ്ട്രേഷനുകൾ ഒന്നും ലഭ്യമല്ല.', 'error');
+                return;
+            }
+
+            const headers = ['രജിസ്ട്രേഷൻ ഐഡി', 'പൂർണ്ണ നാമം', 'ഫോൺ നമ്പർ', 'കുട്ടിയുടെ പേരും ക്ലാസും', 'വിഭാഗം', 'സ്ഥലം', 'രജിസ്റ്റർ ചെയ്ത സമയം'];
+            const csvRows = [headers.join(',')];
+
+            list.forEach(item => {
+                const row = [
+                    item.id,
+                    item.fullName,
+                    item.phone,
+                    item.studentDetails || '',
+                    item.category,
+                    item.place,
+                    item.timestamp || ''
+                ].map(val => `"${String(val).replace(/"/g, '""')}"`);
+                csvRows.push(row.join(','));
+            });
+
+            const csvString = '\uFEFF' + csvRows.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `program_registrations_2026.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('CSV ഫയൽ വിജയകരമായി ഡൗൺലോഡ് ചെയ്തു!', 'success');
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateBadgeCounts();
+            renderTable();
+        });
+    </script>
+</body>
+</html>
